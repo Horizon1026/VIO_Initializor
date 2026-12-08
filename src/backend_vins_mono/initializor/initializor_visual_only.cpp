@@ -264,7 +264,7 @@ bool Backend::PerformPureVisualBundleAdjustment() {
     solver.options().kMaxConvergedSquaredStepLength = static_cast<DorF>(1e-4);
     solver.options().kMaxCostTimeInSecond = 0.05f;
     solver.problem() = &graph_optimization_problem;
-    solver.Solve(false);
+    solver.Solve();
 
     // Update all states into visual local map.
     for (uint32_t i = 0; i < all_frames_p_wc.size(); ++i) {
