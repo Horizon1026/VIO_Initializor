@@ -226,7 +226,7 @@ bool Backend::PerformPureVisualBundleAdjustment() {
             visual_reproj_factor->SetVertex(all_frames_p_wc[idx - offset].get(), 3);
             visual_reproj_factor->SetVertex(all_frames_q_wc[idx - offset].get(), 4);
             visual_reproj_factor->observation() = observe_vector.cast<DorF>();
-            visual_reproj_factor->information() = visual_info_matrix;
+            visual_reproj_factor->SetInformation(visual_info_matrix);
             visual_reproj_factor->kernel() = std::make_unique<KernelHuber<DorF>>(static_cast<DorF>(0.5));
             visual_reproj_factor->name() = std::string("pure visual ba");
             RETURN_FALSE_IF(!visual_reproj_factor->SelfCheck());
